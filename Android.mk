@@ -1,4 +1,5 @@
 ifneq ($(AUDIO_USE_STUB_HAL), true)
+ifeq ($(strip $(BOARD_SUPPORTS_OPENSOURCE_STHAL)),true)
 ifeq ($(TARGET_USES_QCOM_MM_AUDIO),true)
 
 LOCAL_PATH := $(call my-dir)
@@ -54,4 +55,5 @@ endif
 
 include $(BUILD_SHARED_LIBRARY)
 endif #TARGET_USES_QCOM_MM_AUDIO
+endif #BOARD_SUPPORTS_OPENSOURCE_STHAL
 endif #AUDIO_USE_STUB_HAL
